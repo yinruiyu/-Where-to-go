@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="header">
+    <view class="location-info">
+      <text class="location-icon">📍</text>
+      <text class="location-text">{{location}}</text>
+    </view>
+    <button class="refresh-btn" bindtap="refreshLocation">
+      <text>🔄</text>
+    </button>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在获取附近店铺...</text>
+  </view>
+
+  <view wx:else class="content">
+    <wheel 
+      title="🍔 吃" 
+      :items="foodShops" 
+      :colors="foodColors" 
+      btnColor="#ff6b6b"
+      bind:result="onFoodResult"
+    />
+    
+    <wheel 
+      title="🍹 喝" 
+      :items="drinkShops" 
+      :colors="drinkColors" 
+      btnColor="#4ecdc4"
+      bind:result="onDrinkResult"
+    />
+    
+    <wheel 
+      title="🎮 玩" 
+      :items="playShops" 
+      :colors="playColors" 
+      btnColor="#45b7d1"
+      bind:result="onPlayResult"
+    />
+  </view>
+
+  <view class="footer">
+    <text class="footer-text">使用高德地图API获取附近店铺</text>
+  </view>
+</view>

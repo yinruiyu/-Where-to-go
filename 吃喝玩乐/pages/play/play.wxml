@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="header">
+    <text class="header-title">🎮 玩</text>
+    <text class="header-subtitle">随机抽取附近的娱乐场所</text>
+  </view>
+
+  <view class="content">
+    <wheel 
+      title="娱乐转盘" 
+      items="{{shops}}"
+      colors="{{colors}}" 
+      btnColor="#a29bfe"
+      bind:result="onResult"
+    />
+  </view>
+
+  <view class="action-section">
+    <button wx:if="{{selectedShop}}" class="nav-btn" bindtap="openNavigation">
+      <text class="nav-icon">🧭</text>
+      <text class="nav-text">导航到: {{selectedShop.name}}</text>
+    </button>
+  </view>
+
+  <view class="back-btn-container">
+    <button class="back-btn" bindtap="goBack">返回首页</button>
+  </view>
+</view>
