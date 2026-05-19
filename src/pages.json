@@ -1,0 +1,66 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {}
+  },
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "结伴玩",
+        "navigationBarBackgroundColor": "#fff5f3",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/games/games",
+      "style": {
+        "navigationBarTitleText": "聚会游戏",
+        "navigationBarBackgroundColor": "#e8f4f4",
+        "navigationBarTextStyle": "black"
+      }
+    }
+  ],
+  "subPackages": [
+    {
+      "root": "subpkg-werewolf",
+      "pages": [
+        {
+          "path": "pages/index/index",
+          "style": {
+            "navigationBarTitleText": "狼人杀",
+            "navigationBarBackgroundColor": "#1a1a2e",
+            "navigationBarTextStyle": "white"
+          }
+        },
+        {
+          "path": "pages/play/play",
+          "style": {
+            "navigationBarTitleText": "游戏中",
+            "navigationBarBackgroundColor": "#1a1a2e",
+            "navigationBarTextStyle": "white"
+          }
+        }
+      ]
+    },
+    {
+      "root": "subpkg-truth",
+      "pages": [
+        {
+          "path": "pages/index/index",
+          "style": {
+            "navigationBarTitleText": "真心话大冒险",
+            "navigationBarBackgroundColor": "#fff0ee",
+            "navigationBarTextStyle": "black"
+          }
+        }
+      ]
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "结伴玩",
+    "navigationBarBackgroundColor": "#faf8f6",
+    "backgroundColor": "#faf8f6"
+  }
+}

@@ -1,0 +1,52 @@
+$bg-color: #faf8f6;
+$surface: #ffffff;
+$text-color: #1a1a1a;
+$text-muted: #6b6b6b;
+$accent: #e85d4c;
+$accent-soft: #fff0ee;
+$secondary: #2d6a6a;
+$secondary-soft: #e8f4f4;
+$border: #ebe6e1;
+$radius: 24rpx;
+
+@mixin card {
+  background: $surface;
+  border-radius: $radius;
+  border: 1rpx solid $border;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.05);
+}
+
+@mixin btn-primary {
+  background: $accent;
+  color: #fff;
+  border: none;
+  border-radius: 48rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 88rpx;
+  height: 88rpx;
+  padding: 0 48rpx;
+
+  &::after {
+    border: none;
+  }
+
+  &[disabled] {
+    opacity: 0.5;
+  }
+}
+
+@mixin btn-secondary {
+  background: $secondary-soft;
+  color: $secondary;
+  border: none;
+  border-radius: 48rpx;
+  font-size: 28rpx;
+  line-height: 72rpx;
+  height: 72rpx;
+  padding: 0 32rpx;
+
+  &::after {
+    border: none;
+  }
+}

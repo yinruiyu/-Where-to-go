@@ -1,0 +1,27 @@
+{
+  "name": "结伴玩",
+  "appid": "__UNI__BANJUPLAY",
+  "description": "社交决策 + 野炊娱乐",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "app-plus": {
+    "usingComponents": true
+  },
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "minified": true
+    },
+    "usingComponents": true,
+    "permission": {
+      "scope.userLocation": {
+        "desc": "用于获取您附近的餐饮推荐"
+      }
+    },
+    "requiredPrivateInfos": ["getLocation"]
+  },
+  "vueVersion": "3"
+}

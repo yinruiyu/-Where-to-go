@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>结伴玩 · 需求验证 Demo</title>
+  <style>
+    :root {
+      --bg: #faf8f6;
+      --surface: #ffffff;
+      --text: #1a1a1a;
+      --muted: #6b6b6b;
+      --accent: #e85d4c;
+      --accent-soft: #fff0ee;
+      --secondary: #2d6a6a;
+      --secondary-soft: #e8f4f4;
+      --border: #ebe6e1;
+      --shadow: 0 2px 12px rgba(0,0,0,.06);
+      --radius: 14px;
+      --font: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+
+    /* 顶栏 */
+    .hero {
+      background: linear-gradient(160deg, #fff5f3 0%, #f0f7f7 100%);
+      padding: 28px 20px 24px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+    .hero p { font-size: .85rem; color: var(--muted); max-width: 340px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      font-size: .7rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    /* 导航 */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250,248,246,.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav button {
+      flex: 0 0 auto;
+      border: none;
+      background: none;
+      padding: 12px 16px;
+      font-size: .8rem;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: .2s;
+    }
+    .nav button.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .container { max-width: 480px; margin: 0 auto; padding: 16px; }
+    section { display: none; animation: fadeIn .3s ease; }
+    section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; } }
+
+    h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h2 .num {
+      width: 24px; height: 24px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      font-size: .75rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    h3 { font-size: .95rem; margin: 16px 0 8px; color: var(--secondary); }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .card-title {
+      font-weight: 600;
+      font-size: .95rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-title .icon { font-size: 1.2rem; }
+    .tag {
+      display: inline-block;
+      font-size: .65rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    .tag.warn { background: #fff8e6; color: #b8860b; }
+    .tag.love { background: #ffeef5; color: #c44569; }
+
+    ul.timeline { list-style: none; padding-left: 0; }
+    ul.timeline li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 10px;
+      font-size: .85rem;
+    }
+    ul.timeline li::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 8px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    ul.timeline li::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 18px;
+      width: 2px;
+      height: calc(100% + 2px);
+      background: var(--border);
+    }
+    ul.timeline li:last-child::after { display: none; }
+
+    .emotion-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: .75rem;
+    }
+    .emotion-bar .bar {
+      flex: 1;
+      height: 8px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #ddd 0%, var(--accent) 50%, #4caf50 100%);
+      position: relative;
+    }
+    .emotion-bar .labels {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: .65rem;
+    }
+
+    /* 关系切换 */
+    .relation-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .relation-tabs button {
+      flex: 1;
+      padding: 10px 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      font-size: .8rem;
+      cursor: pointer;
+      transition: .2s;
+    }
+    .relation-tabs button.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* 隐形需求 */
+    .hidden-grid { display: grid; gap: 10px; }
+    .hidden-item {
+      padding: 12px;
+      border-left: 3px solid var(--secondary);
+      background: var(--surface);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: .85rem;
+    }
+    .hidden-item strong { display: block; margin-bottom: 4px; color: var(--secondary); font-size: .8rem; }
+    .hidden-item .visible { color: var(--muted); font-size: .75rem; margin-bottom: 4px; }
+    .hidden-item .arrow { color: var(--accent); margin: 2px 0; }
+
+    /* 功能演示区 */
+    .demo-block { margin-top: 20px; }
+    .platform-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .platform-tabs button {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface);
+      font-size: .72rem;
+      cursor: pointer;
+    }
+    .platform-tabs button.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .shop-list { list-style: none; }
+    .shop-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .85rem;
+    }
+    .shop-list li:last-child { border-bottom: none; }
+    .rank {
+      width: 22px; height: 22px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: .7rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .rank.top3 { background: var(--accent); color: #fff; }
+    .shop-info { flex: 1; min-width: 0; }
+    .shop-info .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .shop-info .meta { font-size: .7rem; color: var(--muted); }
+    .shop-check {
+      width: 20px; height: 20px;
+      accent-color: var(--accent);
+    }
+
+    /* 转盘 */
+    .wheel-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 0;
+    }
+    .wheel-container {
+      position: relative;
+      width: 260px;
+      height: 260px;
+    }
+    canvas#wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: var(--shadow);
+    }
+    .wheel-pointer {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 22px solid var(--accent);
+      z-index: 2;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,.15));
+    }
+    .wheel-center {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px; height: 48px;
+      background: var(--surface);
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .65rem;
+      font-weight: 700;
+      color: var(--accent);
+      z-index: 3;
+      box-shadow: var(--shadow);
+    }
+    .btn-spin {
+      margin-top: 16px;
+      padding: 12px 40px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 24px;
+      font-size: .95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .1s, opacity .2s;
+    }
+    .btn-spin:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-spin:not(:disabled):active { transform: scale(.97); }
+    .result-toast {
+      margin-top: 12px;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-radius: 10px;
+      font-size: .9rem;
+      text-align: center;
+      display: none;
+    }
+    .result-toast.show { display: block; animation: pop .4s ease; }
+    @keyframes pop {
+      0% { transform: scale(.9); opacity: 0; }
+      70% { transform: scale(1.02); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* 游戏区 */
+    .game-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .game-card {
+      padding: 16px 12px;
+      text-align: center;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: .2s;
+    }
+    .game-card:hover, .game-card.active {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+    }
+    .game-card .g-icon { font-size: 2rem; margin-bottom: 6px; }
+    .game-card .g-name { font-size: .85rem; font-weight: 600; }
+    .game-panel {
+      margin-top: 16px;
+      padding: 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      text-align: center;
+      min-height: 120px;
+      display: none;
+      border: 1px solid var(--border);
+    }
+    .game-panel.show { display: block; }
+    .game-panel .question {
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .btn-next {
+      padding: 8px 24px;
+      background: var(--secondary);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      font-size: .85rem;
+      cursor: pointer;
+    }
+
+    /* 反馈区 */
+    .feedback-form label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      margin: 12px 0 6px;
+    }
+    .feedback-form input[type="text"],
+    .feedback-form textarea,
+    .feedback-form select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: .85rem;
+      font-family: inherit;
+    }
+    .feedback-form textarea { min-height: 80px; resize: vertical; }
+    .rating {
+      display: flex;
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .rating button {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .rating button.selected { background: var(--accent-soft); border-color: var(--accent); }
+    .checkbox-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: normal;
+      font-size: .8rem;
+      margin: 0;
+    }
+    .btn-submit {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      background: var(--text);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: .95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .submit-done {
+      text-align: center;
+      padding: 24px;
+      display: none;
+    }
+    .submit-done.show { display: block; }
+
+    .note {
+      font-size: .72rem;
+      color: var(--muted);
+      margin-top: 12px;
+      padding: 10px;
+      background: #f5f3f0;
+      border-radius: 8px;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: .7rem;
+      color: var(--muted);
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">需求验证 · 非正式产品</div>
+  <h1>结伴玩</h1>
+  <p>帮情侣、闺蜜、好朋友解决「吃什么、玩什么、野炊玩什么」的选择困难</p>
+</header>
+
+<nav class="nav" id="mainNav">
+  <button class="active" data-section="scenes">场景还原</button>
+  <button data-section="hidden">隐形需求</button>
+  <button data-section="eat">吃什么 Demo</button>
+  <button data-section="wheel">转盘 Demo</button>
+  <button data-section="games">野炊游戏</button>
+  <button data-section="feedback">您的反馈</button>
+</nav>
+
+<div class="container">
+
+  <!-- ========== 第一步：场景还原 ========== -->
+  <section id="scenes" class="active">
+    <h2><span class="num">1</span> 现实场景还原</h2>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px;">
+      切换关系类型，查看典型使用路径与情绪变化（供访谈对照）
+    </p>
+
+    <div class="relation-tabs" id="relationTabs">
+      <button class="active" data-rel="couple">💑 情侣</button>
+      <button data-rel="bestie">👭 闺蜜</button>
+      <button data-rel="buddy">🤝 好朋友</button>
+    </div>
+
+    <div id="sceneContent"></div>
+  </section>
+
+  <!-- ========== 第二步：隐形需求 ========== -->
+  <section id="hidden">
+    <h2><span class="num">2</span> 隐形需求挖掘</h2>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px;">
+      显性功能背后，结合 Uniapp / 小程序特性的设计考量
+    </p>
+    <div class="hidden-grid" id="hiddenGrid"></div>
+    <div class="note" style="margin-top:16px;">
+      <strong>技术锚点（Uniapp）：</strong>一套代码多端（微信/支付宝/H5）、分包与预下载控制首屏、本地缓存支撑弱网、wx.login 与手机号授权、onShareAppMessage 裂变、scope.userLocation 与隐私协议合规。
+    </div>
+  </section>
+
+  <!-- ========== 吃什么 Demo ========== -->
+  <section id="eat">
+    <h2><span class="num">3</span> 综合榜单 · 演示</h2>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:12px;">
+      模拟附近 + 多平台 TOP10 聚合（正式版需对接各平台开放能力或合规数据源）
+    </p>
+    <div class="platform-tabs" id="platformTabs">
+      <button class="active" data-p="综合">综合排名</button>
+      <button data-p="美团">美团</button>
+      <button data-p="点评">大众点评</button>
+      <button data-p="饿了么">饿了么</button>
+      <button data-p="京东">京东</button>
+    </div>
+    <div class="card">
+      <div class="card-title">📍 当前位置 · 模拟「市中心商圈」</div>
+      <ul class="shop-list" id="shopList"></ul>
+    </div>
+    <button class="btn-spin" style="width:100%;margin-top:8px;background:var(--secondary);" id="addToWheel">
+      将勾选的店加入转盘
+    </button>
+    <p class="note">勾选 2 家以上后，可去「转盘 Demo」随机决定</p>
+  </section>
+
+  <!-- ========== 转盘 ========== -->
+  <section id="wheel">
+    <h2><span class="num">4</span> 转盘 · 随机决策</h2>
+    <div class="wheel-wrap">
+      <div class="wheel-container">
+        <div class="wheel-pointer"></div>
+        <canvas id="wheelCanvas" width="520" height="520"></canvas>
+        <div class="wheel-center">GO</div>
+      </div>
+      <button class="btn-spin" id="spinBtn">转一转，听天由命</button>
+      <div class="result-toast" id="wheelResult"></div>
+    </div>
+    <p class="note">设计意图：把「谁提议、谁妥协」的社交压力转嫁给随机机制，降低决策摩擦。</p>
+  </section>
+
+  <!-- ========== 野炊游戏 ========== -->
+  <section id="games">
+    <h2><span class="num">5</span> 野炊 · 聚会小游戏</h2>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:12px;">离线可玩、无需下载其他 App</p>
+    <div class="game-cards">
+      <div class="game-card" data-game="truth">
+        <div class="g-icon">🎭</div>
+        <div class="g-name">真心话大冒险</div>
+      </div>
+      <div class="game-card" data-game="werewolf">
+        <div class="g-icon">🐺</div>
+        <div class="g-name">狼人杀助手</div>
+      </div>
+      <div class="game-card" data-game="dice">
+        <div class="g-icon">🎲</div>
+        <div class="g-name">掷骰子</div>
+      </div>
+      <div class="game-card" data-game="draw">
+        <div class="g-icon">✋</div>
+        <div class="g-name">抽签</div>
+      </div>
+    </div>
+    <div class="game-panel" id="gamePanel">
+      <div class="question" id="gameQuestion"></div>
+      <button class="btn-next" id="gameNext">换一个</button>
+    </div>
+  </section>
+
+  <!-- ========== 用户反馈 ========== -->
+  <section id="feedback">
+    <h2><span class="num">6</span> 帮我们验证想法</h2>
+    <div class="card feedback-form" id="feedbackForm">
+      <label>您最常和谁一起用？</label>
+      <select id="fbRelation">
+        <option value="">请选择</option>
+        <option>情侣 / 对象</option>
+        <option>闺蜜</option>
+        <option>好朋友 / 兄弟</option>
+        <option>家人</option>
+        <option>其他</option>
+      </select>
+
+      <label>哪个功能您最可能经常用？（可多选）</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="feat" value="榜单" /> 附近美食榜单</label>
+        <label><input type="checkbox" name="feat" value="转盘" /> 转盘随机选店</label>
+        <label><input type="checkbox" name="feat" value="游戏" /> 野炊小游戏</label>
+        <label><input type="checkbox" name="feat" value="分享" /> 分享给朋友一起选</label>
+      </div>
+
+      <label>整体意愿（1 完全不需要 ~ 5 非常需要）</label>
+      <div class="rating" id="fbRating">
+        <button type="button" data-v="1">1</button>
+        <button type="button" data-v="2">2</button>
+        <button type="button" data-v="3">3</button>
+        <button type="button" data-v="4">4</button>
+        <button type="button" data-v="5">5</button>
+      </div>
+
+      <label>还希望解决什么问题？</label>
+      <textarea id="fbText" placeholder="例如：希望能投票而不是转盘、希望有奶茶店榜单…"></textarea>
+
+      <button type="button" class="btn-submit" id="fbSubmit">提交反馈（演示：仅本地记录）</button>
+    </div>
+    <div class="submit-done card" id="submitDone">
+      <p style="font-size:1.2rem;margin-bottom:8px;">感谢参与 🙏</p>
+      <p style="font-size:.85rem;color:var(--muted);">您的反馈已记录在浏览器本地，产品团队可导出查看。</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>结伴玩 · 需求验证 Demo · 数据均为模拟</footer>
+
+<script>
+(function () {
+  /* ===== 场景数据 ===== */
+  const SCENES = {
+    couple: {
+      title: '情侣 · 周末约会',
+      tags: ['tag love', '浪漫', '仪式感'],
+      actions: [
+        { phase: '困惑/犹豫', text: '周五下班，两人站在商场门口，各自刷美团却不敢开口怕对方不喜欢。' },
+        { phase: '打开小程序', text: '一方打开「结伴玩」，授权定位 → 看综合 TOP10 → 勾选 3 家心仪店 → 发起「一起转」。' },
+        { phase: '使用中', text: '转盘转动约 8 秒，两人屏息；结果出来若满意则击掌，若不满意可「再转一次（限 2 次）」或换榜单。' },
+        { phase: '使用后', text: '定店后一键导航；可选「记录我们的第 N 次约会餐厅」留作纪念。' }
+      ],
+      time: '单次决策 3～8 分钟；月均 6～12 次（周末+节日）',
+      emotion: ['犹豫、怕踩雷', '紧张、小期待', '释然或撒娇再转', '轻松、有共同决定感'],
+      emotionNote: '情绪核心：避免「都是你选的」指责，需要公平感与浪漫感并存。'
+    },
+    bestie: {
+      title: '闺蜜 · 逛街聚餐',
+      tags: ['tag', '吐槽', '拍照'],
+      actions: [
+        { phase: '困惑/犹豫', text: '逛完街饿极了，四个人七个群聊意见，有人要吃辣有人要减脂。' },
+        { phase: '打开小程序', text: '闺蜜 A 分享小程序卡片到群 → 大家各自勾选 → 看「好友投票」或直接用转盘一锤定音。' },
+        { phase: '使用中', text: '转盘、真心话轮流玩；等位时玩大冒险拍丑照，活跃气氛。' },
+        { phase: '使用后', text: '饭后生成「今日闺蜜局」拼图海报发朋友圈，带小程序码。' }
+      ],
+      time: '单次 5～15 分钟（含讨论）；月均 8～15 次',
+      emotion: ['烦躁、选择疲劳', '兴奋、参与感', '爆笑、社交货币', '满足、愿意下次再用'],
+      emotionNote: '情绪核心：要快、要有梗、要能发朋友圈，决策过程本身也是娱乐。'
+    },
+    buddy: {
+      title: '好朋友 · 野炊 / 球局后',
+      tags: ['tag warn', '户外', '离线'],
+      actions: [
+        { phase: '困惑/犹豫', text: '郊野公园信号差，有人提议烧烤有人想打牌，规则争论 20 分钟。' },
+        { phase: '打开小程序', text: '提前下载「野炊包」分包；到现场开狼人杀助手发身份、真心话库离线抽。' },
+        { phase: '使用中', text: '吃饭前用榜单定了外卖自取点；饭后狼人杀不用带牌，手机传阅即可。' },
+        { phase: '使用后', text: '散场时「下次谁组织」用抽签决定；战绩可选保存到小队。' }
+      ],
+      time: '野炊单次使用 30～90 分钟；聚餐决策 3～5 分钟',
+      emotion: ['懒散、怕麻烦', '省事、服气规则', '投入游戏、少争执', '约定下次还能用'],
+      emotionNote: '情绪核心：公平、防作弊、弱网可用，组织者省力。'
+    }
+  };
+
+  const HIDDEN = [
+    { dim: '决策心理学', visible: '看榜单 + 转盘随机', hidden: '需要「外部归因」降低内疚感；限制重转次数防滥用；展示「排除法」记录避免重复踩雷。' },
+    { dim: '社交传播', visible: '分享店铺', hidden: '分享卡片需带关系标签（情侣局/闺蜜局）；组队选店状态同步；海报裂变而非硬广。' },
+    { dim: '弱网 / 离线', visible: '野炊玩游戏', hidden: '游戏题库、狼人规则分包预下载；榜单缓存 24h；离线仅本地 RNG，恢复网络后同步记录。' },
+    { dim: '防作弊', visible: '狼人杀发牌', hidden: '身份仅本人屏可见；主持人模式；随机种子服务端生成（在线时）。' },
+    { dim: '推荐可信度', visible: '多平台 TOP10', hidden: '标注数据来源与刷新时间；过滤刷单店；综合分权重可解释（距离+评分+热度）。' },
+    { dim: '关系隐私隔离', visible: '情侣/闺蜜分组', hidden: '不同关系圈数据隔离；真心话题库分级；纪念日仅情侣空间可见。' },
+    { dim: '包体积 / 性能', visible: '功能多', hidden: '榜单与游戏分包；转盘 Canvas 或 CSS 动画；首屏 < 1.5s，骨架屏。' },
+    { dim: '权限与合规', visible: '定位附近店', hidden: '最小权限申请；隐私政策；未成年人模式过滤大冒险内容。' },
+    { dim: '登录与留存', visible: '微信登录', hidden: '静默登录 + 可选手机号；历史决策「我们的店单」；订阅消息提醒周末。' }
+  ];
+
+  const SHOPS = {
+    '综合': [
+      ['海底捞火锅', '4.8 · 火锅 · 1.2km'],
+      ['西贝莜面村', '4.7 · 西北菜 · 800m'],
+      ['太二酸菜鱼', '4.6 · 川菜 · 1.5km'],
+      ['绿茶餐厅', '4.5 · 江浙菜 · 600m'],
+      ['必胜客', '4.4 · 西餐 · 2.0km'],
+      ['肯德基', '4.3 · 快餐 · 400m'],
+      ['喜茶', '4.6 · 奶茶 · 500m'],
+      ['萨莉亚', '4.2 · 意餐 · 1.8km'],
+      ['探鱼', '4.5 · 烤鱼 · 1.1km'],
+      ['南京大牌档', '4.4 · 小吃 · 900m']
+    ],
+    '美团': [
+      ['海底捞火锅', '4.9 · 美团榜1'],
+      ['淄博烧烤', '4.8 · 美团榜2'],
+      ['小龙虾专门店', '4.7 · 美团榜3'],
+      ['重庆老火锅', '4.6 · 美团榜4'],
+      ['日式拉面', '4.5 · 美团榜5'],
+      ['韩式烤肉', '4.5 · 美团榜6'],
+      ['粤式茶餐厅', '4.4 · 美团榜7'],
+      ['麻辣烫', '4.4 · 美团榜8'],
+      ['黄焖鸡', '4.3 · 美团榜9'],
+      ['兰州拉面', '4.2 · 美团榜10']
+    ],
+    '点评': [
+      ['米其林推荐粤菜', '4.9 · 点评榜1'],
+      ['网红Brunch', '4.8 · 点评榜2'],
+      ['私房菜', '4.7 · 点评榜3'],
+      ['日料Omakase', '4.7 · 点评榜4'],
+      ['创意融合菜', '4.6 · 点评榜5'],
+      ['老字号面馆', '4.5 · 点评榜6'],
+      ['甜品专门店', '4.5 · 点评榜7'],
+      ['素食餐厅', '4.4 · 点评榜8'],
+      ['海鲜自助', '4.4 · 点评榜9'],
+      ['烧烤大排档', '4.3 · 点评榜10']
+    ],
+    '饿了么': [
+      ['麻辣香锅', '月售3000+'],
+      ['黄焖鸡米饭', '月售2800+'],
+      ['酸菜鱼外卖', '月售2500+'],
+      ['披萨速递', '月售2200+'],
+      ['轻食沙拉', '月售2000+'],
+      ['螺蛳粉', '月售1900+'],
+      ['炸鸡汉堡', '月售1800+'],
+      ['粥店', '月售1700+'],
+      ['烧烤外卖', '月售1600+'],
+      ['奶茶专送', '月售1500+']
+    ],
+    '京东': [
+      ['京东美食·预制菜套餐A', '4.8 · 自营'],
+      ['京东美食·预制菜套餐B', '4.7 · 自营'],
+      ['进口牛排套装', '4.7 · 生鲜'],
+      ['有机蔬菜礼盒', '4.6 · 生鲜'],
+      ['休闲零食大礼包', '4.5 · 食品'],
+      ['咖啡胶囊组合', '4.5 · 食品'],
+      ['方便速食组合', '4.4 · 食品'],
+      ['水果礼盒', '4.4 · 生鲜'],
+      ['烘焙原料套装', '4.3 · 食品'],
+      ['野炊食材包', '4.6 · 户外']
+    ]
+  };
+
+  const TRUTH = [
+    '说出你最近一次说谎是什么时候？',
+    '现场给一位好友发「我想你了」。',
+    '模仿一位在场好友的习惯动作。',
+    '分享一个只有闺蜜知道的秘密。',
+    '下一局由你请喝一杯奶茶。',
+    '说出你对在场某人的第一印象。'
+  ];
+
+  const WEREWOLF = [
+    '【系统】请所有玩家闭眼，狼人请睁眼互相确认…',
+    '【系统】女巫请睁眼，是否使用解药？',
+    '【系统】预言家请睁眼，选择一名玩家查验…',
+    '【提示】白天发言从死者左手边开始。',
+    '【提示】投票平票则PK，再平票则无人出局。'
+  ];
+
+  let wheelItems = ['海底捞火锅', '太二酸菜鱼', '喜茶', '绿茶餐厅', '必胜客'];
+  let wheelRotation = 0;
+  let spinning = false;
+  let selectedRating = 0;
+
+  /* ===== 渲染场景 ===== */
+  function renderScene(key) {
+    const s = SCENES[key];
+    const el = document.getElementById('sceneContent');
+    el.innerHTML = `
+      <div class="card">
+        <div class="card-title"><span class="icon">📍</span> ${s.title}</div>
+        ${s.tags.map(t => `<span class="${t.split(' ')[0] || 'tag'}">${t.replace(/^tag\s*\w*\s*/, '')}</span>`).join('')}
+        <h3>具体动作</h3>
+        <ul class="timeline">
+          ${s.actions.map(a => `<li><strong>${a.phase}</strong><br/>${a.text}</li>`).join('')}
+        </ul>
+        <h3>时间 / 频次</h3>
+        <p style="font-size:.85rem;">${s.time}</p>
+        <h3>情绪变化</h3>
+        <div class="emotion-bar">
+          <div style="flex:1">
+            <div class="bar"></div>
+            <div class="labels">
+              <span>${s.emotion[0]}</span>
+              <span>${s.emotion[1]}</span>
+              <span>${s.emotion[2]}</span>
+              <span>${s.emotion[3]}</span>
+            </div>
+          </div>
+        </div>
+        <p class="note" style="margin-top:12px;">${s.emotionNote}</p>
+      </div>
+    `;
+  }
+
+  function renderHidden() {
+    document.getElementById('hiddenGrid').innerHTML = HIDDEN.map(h => `
+      <div class="hidden-item">
+        <strong>${h.dim}</strong>
+        <div class="visible">显性：${h.visible}</div>
+        <div class="arrow">→ 隐性：${h.hidden}</div>
+      </div>
+    `).join('');
+  }
+
+  function renderShops(platform) {
+    const list = SHOPS[platform] || SHOPS['综合'];
+    document.getElementById('shopList').innerHTML = list.map((item, i) => `
+      <li>
+        <span class="rank ${i < 3 ? 'top3' : ''}">${i + 1}</span>
+        <div class="shop-info">
+          <div class="name">${item[0]}</div>
+          <div class="meta">${item[1]}</div>
+        </div>
+        <input type="checkbox" class="shop-check" data-name="${item[0]}" />
+      </li>
+    `).join('');
+  }
+
+  /* ===== 转盘绘制 ===== */
+  const canvas = document.getElementById('wheelCanvas');
+  const ctx = canvas.getContext('2d');
+  const COLORS = ['#e85d4c','#2d6a6a','#f4a261','#264653','#e9c46a','#8ab17d','#bc6c25','#6d6875','#ff8fab','#a8dadc'];
+
+  function drawWheel(rotation) {
+    const items = wheelItems.length ? wheelItems : ['请先选店'];
+    const n = items.length;
+    const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 8;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rotation);
+    const slice = (2 * Math.PI) / n;
+    for (let i = 0; i < n; i++) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, r, i * slice, (i + 1) * slice);
+      ctx.closePath();
+      ctx.fillStyle = COLORS[i % COLORS.length];
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.save();
+      ctx.rotate(i * slice + slice / 2);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 22px sans-serif';
+      const label = items[i].length > 6 ? items[i].slice(0, 5) + '…' : items[i];
+      ctx.fillText(label, r - 20, 8);
+      ctx.restore();
+    }
+    ctx.restore();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 36, 0, 2 * Math.PI);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+  }
+
+  function spinWheel() {
+    if (spinning || wheelItems.length < 2) {
+      if (wheelItems.length < 2) alert('请先在「吃什么」勾选至少 2 家店并加入转盘');
+      return;
+    }
+    spinning = true;
+    document.getElementById('spinBtn').disabled = true;
+    document.getElementById('wheelResult').classList.remove('show');
+    const n = wheelItems.length;
+    const idx = Math.floor(Math.random() * n);
+    const slice = (2 * Math.PI) / n;
+    const target = wheelRotation + 4 * Math.PI + (2 * Math.PI - idx * slice - slice / 2);
+    const start = wheelRotation;
+    const duration = 4200;
+    const t0 = performance.now();
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    function frame(now) {
+      const p = Math.min((now - t0) / duration, 1);
+      wheelRotation = start + (target - start) * easeOut(p);
+      drawWheel(wheelRotation);
+      if (p < 1) requestAnimationFrame(frame);
+      else {
+        spinning = false;
+        document.getElementById('spinBtn').disabled = false;
+        const res = document.getElementById('wheelResult');
+        res.textContent = '🎉 就去：' + wheelItems[idx] + ' ！';
+        res.classList.add('show');
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ===== 游戏 ===== */
+  const gameData = { truth: TRUTH, werewolf: WEREWOLF, dice: null, draw: ['张三', '李四', '王五', '赵六', '钱七'] };
+  let currentGame = '';
+
+  function showGame(name) {
+    currentGame = name;
+    document.querySelectorAll('.game-card').forEach(c => c.classList.toggle('active', c.dataset.game === name));
+    const panel = document.getElementById('gamePanel');
+    panel.classList.add('show');
+  }
+
+  function nextGamePrompt() {
+    const q = document.getElementById('gameQuestion');
+    if (currentGame === 'truth') {
+      q.textContent = TRUTH[Math.floor(Math.random() * TRUTH.length)];
+    } else if (currentGame === 'werewolf') {
+      q.textContent = WEREWOLF[Math.floor(Math.random() * WEREWOLF.length)];
+    } else if (currentGame === 'dice') {
+      q.textContent = '🎲 掷出了：' + (Math.floor(Math.random() * 6) + 1) + ' 点';
+    } else if (currentGame === 'draw') {
+      q.textContent = '✋ 抽到：' + gameData.draw[Math.floor(Math.random() * gameData.draw.length)];
+    }
+  }
+
+  /* ===== 导航 ===== */
+  document.getElementById('mainNav').addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.getElementById(btn.dataset.section).classList.add('active');
+  });
+
+  document.getElementById('relationTabs').addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    document.querySelectorAll('#relationTabs button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderScene(btn.dataset.rel);
+  });
+
+  document.getElementById('platformTabs').addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    document.querySelectorAll('#platformTabs button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderShops(btn.dataset.p);
+  });
+
+  document.getElementById('addToWheel').addEventListener('click', () => {
+    const checked = [...document.querySelectorAll('.shop-check:checked')].map(c => c.dataset.name);
+    if (checked.length < 2) { alert('请至少勾选 2 家店'); return; }
+    wheelItems = checked;
+    drawWheel(wheelRotation);
+    alert('已加入转盘！请切换到「转盘 Demo」');
+  });
+
+  document.getElementById('spinBtn').addEventListener('click', spinWheel);
+
+  document.querySelectorAll('.game-card').forEach(card => {
+    card.addEventListener('click', () => { showGame(card.dataset.game); nextGamePrompt(); });
+  });
+  document.getElementById('gameNext').addEventListener('click', nextGamePrompt);
+
+  document.getElementById('fbRating').addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    selectedRating = +btn.dataset.v;
+    document.querySelectorAll('#fbRating button').forEach(b => b.classList.toggle('selected', +b.dataset.v <= selectedRating));
+  });
+
+  document.getElementById('fbSubmit').addEventListener('click', () => {
+    const data = {
+      relation: document.getElementById('fbRelation').value,
+      features: [...document.querySelectorAll('input[name="feat"]:checked')].map(c => c.value),
+      rating: selectedRating,
+      text: document.getElementById('fbText').value,
+      time: new Date().toISOString()
+    };
+    const all = JSON.parse(localStorage.getItem('banjuwan_feedback') || '[]');
+    all.push(data);
+    localStorage.setItem('banjuwan_feedback', JSON.stringify(all));
+    document.getElementById('feedbackForm').style.display = 'none';
+    document.getElementById('submitDone').classList.add('show');
+  });
+
+  /* init */
+  renderScene('couple');
+  renderHidden();
+  renderShops('综合');
+  drawWheel(0);
+})();
+</script>
+</body>
+</html>

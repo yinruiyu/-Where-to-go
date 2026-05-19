@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/home/home"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ff6b6b",
+    "navigationBarTitleText": "今日去哪玩",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#ffe4e1"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于获取附近的吃喝玩乐店铺"
+    }
+  }
+}
