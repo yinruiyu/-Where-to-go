@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="location-bar">
+    <text class="location-icon">📍</text>
+    <text class="location-text">{{location}}</text>
+  </view>
+
+  <view class="wheel-section">
+    <view class="title-row">
+      <text class="section-title">🎯 今日去哪玩</text>
+    </view>
+    <view class="stats-row">
+      <text class="stat-text">🍔 {{eatCount}}  🥤 {{drinkCount}}  🎮 {{playCount}}</text>
+    </view>
+
+    <view class="wheel-container">
+      <wheel 
+        items="{{shops}}"
+        colors="{{colors}}" 
+        btnColor="#ff6b6b"
+        bind:result="onResult"
+      />
+    </view>
+
+    <view wx:if="{{selectedShop}}" class="result-section">
+      <view class="result-card">
+        <text class="result-emoji">🎉</text>
+        <text class="result-name">{{selectedShop.name}}</text>
+        <text class="result-address" wx:if="{{selectedShop.address !== '地址未知'}}">{{selectedShop.address}}</text>
+      </view>
+      <button class="nav-btn" bindtap="openNavigation">
+        🧭 导航到这里
+      </button>
+    </view>
+  </view>
+
+  <view class="tips-section">
+    <text class="tips-title">💡 使用提示</text>
+    <text class="tips-item">点击上方转盘开始抽奖</text>
+    <text class="tips-item">抽中后点击导航按钮前往</text>
+  </view>
+</view>

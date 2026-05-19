@@ -1,0 +1,132 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff5f5 0%, #ffe4e1 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.location-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+}
+
+.location-icon {
+  font-size: 32rpx;
+  margin-right: 10rpx;
+}
+
+.location-text {
+  font-size: 26rpx;
+  color: #fff;
+  font-weight: 500;
+  max-width: 500rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wheel-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx;
+}
+
+.title-row {
+  margin-bottom: 10rpx;
+}
+
+.section-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.stats-row {
+  margin-bottom: 30rpx;
+}
+
+.stat-text {
+  font-size: 28rpx;
+  color: #666;
+  padding: 10rpx 30rpx;
+  background: #fff;
+  border-radius: 25rpx;
+}
+
+.result-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 30rpx;
+  width: 100%;
+}
+
+.result-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 20rpx;
+  width: 90%;
+}
+
+.result-emoji {
+  font-size: 60rpx;
+  margin-bottom: 15rpx;
+}
+
+.result-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+  text-align: center;
+}
+
+.result-address {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.nav-btn {
+  width: 80%;
+  height: 80rpx;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: bold;
+  border-radius: 40rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tips-section {
+  padding: 30rpx;
+  background: #fff;
+  margin-top: auto;
+}
+
+.tips-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+}
+
+.tips-item {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+  line-height: 1.5;
+}

@@ -1,0 +1,7 @@
+<view class="wheel-wrapper">
+  <canvas canvas-id="myWheel" class="wheel-canvas" style="width:280px;height:280px;"></canvas>
+  <view class="pointer"></view>
+  <button class="spin-btn" bindtap="spin" disabled="{{isSpinning}}">
+    {{isSpinning ? '转动中...' : '开始抽奖'}}
+  </button>
+</view>
