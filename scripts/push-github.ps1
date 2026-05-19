@@ -1,4 +1,4 @@
-# 推送到 GitHub：https://github.com/yinruiyu/Where-to-go-for-fun
+# 推送到 GitHub：https://github.com/yinruiyu/-Where-to-go
 # 首次运行若提示登录，在浏览器中完成 GitHub 授权，或使用 Personal Access Token
 
 Set-Location $PSScriptRoot\..
@@ -13,7 +13,7 @@ if (-not $ok) {
 
 git push -u origin main
 if ($LASTEXITCODE -eq 0) {
-  Write-Host "推送成功: https://github.com/yinruiyu/Where-to-go-for-fun" -ForegroundColor Green
+  Write-Host "推送成功: https://github.com/yinruiyu/-Where-to-go" -ForegroundColor Green
 } else {
   Write-Host "推送失败。若需登录，请使用 GitHub Personal Access Token 作为密码。" -ForegroundColor Red
   Write-Host "创建 Token: https://github.com/settings/tokens"

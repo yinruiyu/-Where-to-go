@@ -1,4 +1,6 @@
-# 周末去哪玩 · Where-to-go-for-fun
+# 周末去哪玩 · Where-to-go
+
+> 仓库地址：https://github.com/yinruiyu/-Where-to-go
 
 不知道周末去哪吃、去哪玩？打开微信小程序，获取附近 3 公里内的美食推荐，转盘帮你做决定；聚会还可玩狼人杀、真心话大冒险。
 
